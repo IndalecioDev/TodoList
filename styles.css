@@ -1,0 +1,129 @@
+:root{
+  --text:#e8eefc;
+  --muted:#aab7d6;
+  --border:rgba(255,255,255,0.12);
+  --card:rgba(10,16,32,0.60);
+  --btn:#2e5bff;
+  --danger:#ef4444;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family:system-ui, Arial;
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:24px;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Imagen de fondo */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("Fondo.png") center/cover no-repeat;
+  z-index:-2;
+}
+
+/* Un pelín de blur para que se lea mejor */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  backdrop-filter: blur(2px);
+  z-index:-1;
+}
+
+.app{
+  width:min(760px, 100%);
+}
+
+h1{ margin:0 0 14px; text-shadow: 0 2px 12px rgba(0,0,0,0.55); }
+h2{ margin:0 0 12px; font-size:18px; }
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  margin:10px 0;
+  flex-wrap:wrap;
+}
+
+input, select, button{
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:rgba(5,10,20,0.55);
+  color:var(--text);
+  padding:10px 12px;
+  font-size:14px;
+  outline:none;
+}
+
+input::placeholder{ color:rgba(232,238,252,0.55); }
+
+#taskInput, #eventTitle{ flex:1; min-width:220px; }
+
+button{
+  cursor:pointer;
+  background:var(--btn);
+  border:none;
+}
+button:hover{ filter:brightness(1.05); }
+
+button.ghost{
+  background:transparent;
+  border:1px solid var(--border);
+}
+
+button.danger{
+  background:var(--danger);
+  border:none;
+}
+
+.muted{ color:var(--muted); }
+
+ul{ list-style:none; padding:0; margin:14px 0 0; }
+
+li{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin-bottom:10px;
+  background:rgba(5,10,20,0.45);
+}
+
+.left{ display:flex; align-items:flex-start; gap:10px; flex:1; }
+
+.title{ font-weight:600; }
+.meta{ font-size:12px; color:var(--muted); margin-top:3px; }
+
+.done .title{ text-decoration:line-through; opacity:0.75; }
+
+.actions{ display:flex; gap:8px; }
+
+.small{
+  padding:8px 10px;
+  font-size:13px;
+  background:transparent;
+  border:1px solid var(--border);
+}
+.small:hover{ background:rgba(255,255,255,0.06); }

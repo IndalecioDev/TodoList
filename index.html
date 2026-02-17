@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do + Eventos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>To-Do List</h1>
+
+    <!-- TO-DO -->
+    <section class="card">
+      <form id="form" class="row">
+        <input id="taskInput" type="text" placeholder="Escribe una tarea..." maxlength="80" required />
+        <input id="dateInput" type="date" />
+        <button type="submit">Añadir</button>
+      </form>
+
+      <div class="row">
+        <select id="filter">
+          <option value="all">Todas</option>
+          <option value="active">Pendientes</option>
+          <option value="done">Hechas</option>
+        </select>
+
+        <input id="search" type="text" placeholder="Buscar..." maxlength="40" />
+        <button id="clearDone" type="button" class="ghost">Borrar hechas</button>
+      </div>
+
+      <ul id="list"></ul>
+      <p id="counter" class="muted"></p>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="card">
+      <h2>📅 Eventos importantes</h2>
+      <form id="eventForm" class="row">
+        <input id="eventTitle" type="text" placeholder="Ej: Examen UT4 / Entrega proyecto" maxlength="80" required />
+        <input id="eventDate" type="date" required />
+        <button type="submit">Guardar evento</button>
+      </form>
+
+      <ul id="eventList"></ul>
+      <div class="row">
+        <button id="clearEvents" type="button" class="danger">Borrar todos los eventos</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
